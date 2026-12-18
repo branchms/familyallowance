@@ -195,7 +195,7 @@ function SettingsSheet({ part, close }: { part: "money" | "practice" | "timing";
   const money = (key: "monthly_amount_cents" | "cap_cents_per_period" | "attitude_cents", label: string, hint?: string) => (
     <MoneyField label={label} hint={hint} cents={s[key]} onChange={(c) => { setValid({ ...valid, [key]: c !== null }); if (c !== null) set({ [key]: c }); }} />
   );
-  const number = (key: "savings_pct" | "daily_grace_minutes" | "redo_hours" | "makeup_hours", label: string, hint?: string) => (
+  const number = (key: "savings_pct" | "daily_grace_minutes" | "redo_hours" | "makeup_hours" | "due_soon_minutes", label: string, hint?: string) => (
     <Field label={label} hint={hint}>
       <input className="field num" type="number" inputMode="numeric" step={1} min={0} required value={Number.isNaN(s[key]) ? "" : s[key]}
         onChange={(e) => set({ [key]: e.target.valueAsNumber })} />
@@ -231,7 +231,9 @@ function SettingsSheet({ part, close }: { part: "money" | "practice" | "timing";
           {number("daily_grace_minutes", "Minutes after a reminder", "A reminded chore costs money after this, or at its due time, whichever is later.")}
           {number("redo_hours", "Hours to fix a redo")}
           {number("makeup_hours", "Hours to make up a missed chore", "Counted from when it was due.")}
-          <Field label="Quiet hours start" hint="For phone notifications, which arrive with the Android app."><input className="field" type="time" required value={s.quiet_start.slice(0, 5)} onChange={(e) => set({ quiet_start: e.target.value })} /></Field>
+          {/* Missing until the database has the Phase 2 update. */}
+          {s.due_soon_minutes !== undefined && number("due_soon_minutes", "Minutes of warning before a daily chore is due", "A phone notification for the child, and it isn't the reminder that can cost money. Use 0 for none. Weekly chores get 3 hours.")}
+          <Field label="Quiet hours start" hint="Phone notifications wait until quiet hours end, except a reminder you send yourself."><input className="field" type="time" required value={s.quiet_start.slice(0, 5)} onChange={(e) => set({ quiet_start: e.target.value })} /></Field>
           <Field label="Quiet hours end"><input className="field" type="time" required value={s.quiet_end.slice(0, 5)} onChange={(e) => set({ quiet_end: e.target.value })} /></Field>
         </>
       )}

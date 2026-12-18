@@ -6,6 +6,8 @@ import { type ReactNode, useState } from "react";
 import type { Deduction, Instance, Period, SavingsTx } from "../supabase/functions/_shared/server/types.ts";
 import { KID } from "./family.ts";
 import { choreLine, dayLabel, dayLong, nameOf, netCharge, range, summarize, when } from "./lib.ts";
+import { clearTray } from "./phone.ts";
+import { PhoneSettings } from "./PhoneParts.tsx";
 import { useStore } from "./store.tsx";
 import { ActSheet, Button, Empty, Field, Line, List, PunchCard, Sheet, Tag } from "./ui.tsx";
 
@@ -20,10 +22,10 @@ export function Frame({ tabs }: { tabs: Tab[] }) {
   const [password, setPassword] = useState(false);
   const unread = data.notifications.filter((n) => !n.read_at).length;
   return (
-    <div className="mx-auto max-w-xl pb-28">
-      <header className="flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+    <div className="mx-auto max-w-xl pb-[calc(7rem+var(--bottom))]">
+      <header className="flex items-center justify-between px-4 pt-[max(0.75rem,var(--top))]">
         <p className="font-display text-lg font-bold">{me.display_name}</p>
-        <button type="button" onClick={() => setBell(true)} aria-label={unread ? `Notifications, ${unread} new` : "Notifications"}
+        <button type="button" onClick={() => { setBell(true); clearTray(); }} aria-label={unread ? `Notifications, ${unread} new` : "Notifications"}
           className="relative -mr-2 grid size-12 place-items-center rounded-lg">
           <Bell />
           {unread > 0 && <span className="num absolute top-1 right-0 min-w-5 rounded-full bg-brick px-1 text-center text-xs leading-5 font-bold text-on">{unread}</span>}
@@ -35,7 +37,7 @@ export function Frame({ tabs }: { tabs: Tab[] }) {
         </p>
       )}
       <main className="px-4 pt-2">{tabs.find((t) => t.id === tab)!.view}</main>
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-line bg-card pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-line bg-card pb-[var(--bottom)]">
         <ul className="mx-auto flex max-w-xl">
           {tabs.map((t) => (
             <li key={t.id} className="flex-1">
@@ -66,6 +68,7 @@ export function Frame({ tabs }: { tabs: Tab[] }) {
               ))}
             </List>
           )}
+          <PhoneSettings />
           {/* Parents change passwords under More. */}
           {me.role === "child" && (
             <Button onClick={() => { setBell(false); setPassword(true); }} className="mt-5 w-full"><KeyRound size={20} /> Change my password</Button>

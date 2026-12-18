@@ -8,6 +8,8 @@ import { backend } from "./backend.ts";
 import { ComingSoon, FullPayday, Guide } from "./Guide.tsx";
 import { asNeededLabel, currentPeriod, dayLabel, dayLong, duePeriods, summarize } from "./lib.ts";
 import { Breakdown, CapMeter, ChoreRow, DeductionRow, Frame, NotStarted, PaydayHistory, paydayText, SavingsView } from "./shared.tsx";
+import { inPhoneApp } from "./phone.ts";
+import { PhotoButtons } from "./PhoneParts.tsx";
 import { useStore } from "./store.tsx";
 import { ActButton, ActSheet, Button, Choices, Empty, Field, List, MoneyField, NoteSheet, Photo, PunchCard, Section, shrinkPhoto } from "./ui.tsx";
 
@@ -103,14 +105,14 @@ function PayStrip() {
 }
 
 function SendSheet({ i, onClose }: { i: Instance; onClose: () => void }) {
-  const [photo, setPhoto] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<Blob | null>(null);
   const [note, setNote] = useState("");
   return (
     <ActSheet title={i.name} action="submit" submit="Done" done="Sent to your parents to check." onClose={onClose}
       input={async () => ({ id: i.id, note, photo_path: photo ? await backend!.uploadPhoto(await shrinkPhoto(photo)) : null })}>
-      <Field label="Photo (optional)">
+      {inPhoneApp ? <PhotoButtons photo={photo} onChange={setPhoto} /> : <Field label="Photo (optional)">
         <input className="field file:mr-3 file:rounded file:border-0 file:bg-line file:px-3 file:py-1 file:font-semibold file:text-ink" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
-      </Field>
+      </Field>}
       <Field label="Note (optional)">
         <textarea className="field" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
       </Field>

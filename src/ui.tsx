@@ -90,8 +90,8 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     <dialog ref={ref} aria-labelledby={heading}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
-      className="m-0 mx-auto mt-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-paper p-0 sm:mb-auto sm:rounded-2xl">
-      <div className="px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      className="m-0 mx-auto mt-auto max-h-[calc(96dvh-var(--top))] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-paper p-0 sm:mb-auto sm:rounded-2xl">
+      <div className="px-5 pt-4 pb-[max(1.5rem,var(--bottom))]">
         <div className="mb-3 flex items-start justify-between gap-3">
           <h2 id={heading} className="pt-2 text-2xl">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 grid size-12 shrink-0 place-items-center rounded-lg"><X /></button>
@@ -196,7 +196,7 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
 // ---------- Photos ----------
 
 /** Shrinks a phone photo before upload. Also drops its location data. */
-export async function shrinkPhoto(file: File): Promise<Blob> {
+export async function shrinkPhoto(file: Blob): Promise<Blob> {
   const image = await createImageBitmap(file);
   const scale = Math.min(1, 1280 / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");

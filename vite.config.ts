@@ -6,6 +6,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { demoServer } from "./dev/demo.ts";
 
 export default defineConfig(({ mode }) => ({
+  build: { outDir: mode === "android" ? "dist-android" : "dist" },
   resolve: {
     alias: { "@engine": fileURLToPath(new URL("./supabase/functions/_shared/engine", import.meta.url)) },
   },
@@ -14,6 +15,7 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     mode === "demo" && demoServer(),
     VitePWA({
+      disable: mode === "android", // the APK already has every file on the phone
       registerType: "autoUpdate",
       includeAssets: ["icon.svg", "apple-touch-icon.png"],
       workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2}"] },

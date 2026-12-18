@@ -4,6 +4,9 @@
 
 :root {
   color-scheme: light dark;
+  /* Space for the status and navigation bars. The Android app supplies its own numbers. */
+  --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --c-paper: #eef1f8;
   --c-card: #ffffff;
   --c-ink: #1b2150;

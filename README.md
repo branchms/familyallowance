@@ -4,7 +4,7 @@ A private chore and allowance app for one family. A child sees their chores, wha
 
 It runs on free plans: [Supabase](https://supabase.com) for the data and [Netlify](https://netlify.com) for the website. Each family sets up its own copy, so nobody else can see your data. There's no tracking and no ads.
 
-**Status:** the web app works and installs on a phone from Chrome. An Android app with push notifications is in progress. The server code for notifications is here, but the `android` folder is only a starting point and doesn't do anything yet.
+It runs as a website you can install from Chrome, or as an Android app you build yourself. The Android app adds phone notifications, the camera, and a fingerprint or PIN lock.
 
 ## How the allowance works
 
@@ -130,6 +130,42 @@ Only upload `dist`, never the whole project folder: `.env.local` holds your secr
 
 Until the first pay period, the child sees a countdown, the chore list and an explanation of how everything works. Parents can already change chores and settings under **More**.
 
+## Build the Android app (optional)
+
+You need [Android Studio](https://developer.android.com/studio), opened once so it installs its tools.
+
+```powershell
+npm run apk
+```
+
+The app lands in `apk/Family-Allowance.apk`. The first build takes a few minutes. Everyone installs the same file, and what they see depends on who signs in.
+
+**Back up the `signing` folder** somewhere private, such as your password manager. It's made by the first build. Without it you can't update the installed app; everyone would have to uninstall and start over.
+
+### Put it on a phone
+
+1. Copy the file to the phone by USB, or through your own cloud storage.
+2. Open it on the phone. If Android asks, allow that app to install unknown apps.
+3. Sign in. To turn on the lock, tap the bell, then **Lock with fingerprint or PIN**.
+
+To update later, build again and open the new file on the phone. It installs over the old one and stays signed in.
+
+### Turn on phone notifications
+
+Without this step the app still works, but notifications only show inside it.
+
+1. At https://console.firebase.google.com, create a project. It's free, and you can turn Google Analytics off.
+2. Add an Android app with the package name `app.familyallowance`. Download `google-services.json` into this folder and skip the remaining steps Firebase shows.
+3. Open **Project settings > Service accounts**, choose **Generate new private key**, and save that file in this folder too. Treat it like a password.
+4. Connect them. This moves both files to where they belong and gives the key to your server:
+
+   ```powershell
+   npm run push
+   ```
+5. Build the app again with `npm run apk` and install it on each phone. Choose **Allow** when it asks about notifications.
+
+During quiet hours, notifications wait until morning. The exception is a reminder a parent sends, because that one starts the clock.
+
 ## Day to day
 
 | To do this | Go here |
@@ -137,7 +173,7 @@ Until the first pay period, the child sees a countdown, the chore list and an ex
 | Change a chore, its days, due time or deduction | More > Chores |
 | Change the allowance, savings percentage or cap | More > Allowance and cap |
 | Change or extend the practice month | More > Practice mode |
-| Change the grace, redo or make-up time | More > Timing |
+| Change the grace, redo or make-up time, quiet hours or due-soon notifications | More > Timing |
 | Mark holidays, summer break or a trip | More > Days off |
 | Reset a forgotten password | More > Passwords |
 | See the chore list and rules the way the child does | More > See what they're told |
@@ -147,7 +183,7 @@ Changes to a chore apply from the next time it comes up. Allowance, savings and 
 
 If both parents forget their passwords, reset one in Supabase under **Authentication > Users**.
 
-There are no phone notifications yet, so the child only sees a reminder when they open the app. Consider staying in practice mode until that suits you.
+In the web version, the child only sees a reminder when they open the app. Consider staying in practice mode until notifications work on their phone.
 
 ## Backups
 
@@ -163,7 +199,7 @@ Once a month, after payday, is a good habit. Keep a copy somewhere other than th
 
 - **Chores don't appear in the morning.** In Supabase, open **Edge Functions > tick > Logs**. It should run every 15 minutes. Running `npm run setup` again reconnects it.
 - **The app says you're offline but you aren't.** Supabase pauses free projects after about a week without activity. Open the project in the dashboard and choose **Restore**.
-- **You changed or updated the code.** Run the `db push` command in step 3 for database changes, then step 4 again for server changes and step 7 for app changes.
+- **You changed or updated the code.** Run the `db push` command in step 3 for database changes, then step 4 for server changes, step 7 for the website and `npm run apk` for the Android app.
 
 ## For whoever works on the code
 
@@ -174,6 +210,7 @@ Once a month, after payday, is a good habit. Keep a copy somewhere other than th
 | `supabase/functions/_shared/server/` | What each action does, and the clock-driven job |
 | `supabase/functions/api`, `tick` | Entry points: one for the app, one for the background job |
 | `supabase/migrations/` | Tables, access rules and starting data |
+| `android/` | The Android app around the same screens |
 | `dev/` | The demo server and test database |
 | `tests/` | Engine tests, plus server tests against a real in-memory Postgres |
 

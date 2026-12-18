@@ -23,7 +23,7 @@ export function Login({ session }: { session: Session }) {
   const swap = () => { setParentMode(!parentMode); setPassword(""); setProblem(null); };
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-6 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-6 pt-[max(3rem,var(--top))] pb-[max(1rem,var(--bottom))]">
       <div className="flex flex-1 flex-col justify-center">
         {!parentMode && (
           <div aria-hidden className="mb-8 grid w-40 grid-cols-5 gap-1.5">

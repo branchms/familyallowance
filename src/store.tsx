@@ -2,6 +2,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AppError, backend, type Data } from "./backend.ts";
 import { setTimezone } from "@engine/time.ts";
+import { startPush, stopPush } from "./phone.ts";
 import type { Profile, Role } from "../supabase/functions/_shared/server/types.ts";
 
 interface Store {
@@ -58,6 +59,7 @@ export function StoreProvider({ signedOut, starting, children }: {
   }, []);
 
   const signOut = useCallback(async () => {
+    await stopPush((token) => api.act("forget_push", { token }));
     await api.signOut().catch(() => {});
     localStorage.removeItem(CACHE);
     setData(null);
@@ -144,6 +146,8 @@ export function StoreProvider({ signedOut, starting, children }: {
   }, [api, accept]);
 
   const me = data?.profiles.find((p) => p.id === user);
+  const myId = me?.id;
+  useEffect(() => (myId ? startPush((token) => api.act("register_push", { token })) : undefined), [api, myId]);
   const value = useMemo(
     () => (me && data ? { me, data, now, offlineSince: offline ? data.now : null, act, reload, say, signOut } : null),
     [me, data, now, offline, act, reload, say, signOut]);

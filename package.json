@@ -2,7 +2,7 @@
   "name": "family-allowance",
   "private": true,
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
+    "apk": "node scripts/apk.ts",
+    "push": "node scripts/push.ts",
     "setup": "node scripts/setup.ts",
     "backup": "node scripts/backup.ts"
   },

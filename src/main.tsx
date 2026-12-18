@@ -6,6 +6,7 @@ import "./index.css";
 import { timeOf } from "./lib.ts";
 import { Login } from "./Login.tsx";
 import { ParentApp } from "./Parent.tsx";
+import { PhoneLock } from "./PhoneParts.tsx";
 import { StoreProvider, useStore } from "./store.tsx";
 
 function App() {
@@ -44,7 +45,7 @@ const Starting = () => <main className="grid min-h-dvh place-items-center"><p cl
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {backend ? (
-      <StoreProvider starting={<Starting />} signedOut={(session) => <Login session={session} />}><App /></StoreProvider>
+      <StoreProvider starting={<Starting />} signedOut={(session) => <Login session={session} />}><PhoneLock><App /></PhoneLock></StoreProvider>
     ) : (
       <main className="mx-auto max-w-md p-6">
         <h1 className="text-3xl">Not connected yet</h1>
