@@ -1,0 +1,24 @@
+node_modules
+dist
+dev-dist
+.env
+.env.*
+!.env.example
+backups
+.demo-db
+.netlify
+supabase/.temp
+supabase/.branches
+*.keystore
+*.jks
+dist-android
+signing
+apk
+*.p12
+google-services.json
+*firebase-adminsdk*.json
+.claude/settings.local.json
+
+# Private notes about our own family
+PLAN.md
+Allowance App Prompt for Claude Code.md

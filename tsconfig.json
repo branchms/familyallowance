@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node", "vite/client"],
+    "paths": { "@engine/*": ["./supabase/functions/_shared/engine/*"] }
+  },
+  "exclude": ["supabase/functions/_shared/connect.ts"],
+  "include": ["src", "tests", "scripts", "dev", "vite.config.ts", "supabase/functions/_shared"]
+}

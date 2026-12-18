@@ -1,0 +1,4 @@
+# Headers and redirects are in public/, so they also work with drag-and-drop uploads.
+[build]
+  command = "npm run build"
+  publish = "dist"

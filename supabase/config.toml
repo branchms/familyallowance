@@ -1,0 +1,9 @@
+project_id = "family-allowance"
+
+# Both functions check the caller themselves (Supabase's built-in check
+# doesn't understand the newer publishable keys).
+[functions.api]
+verify_jwt = false
+
+[functions.tick]
+verify_jwt = false

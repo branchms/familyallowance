@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+:root {
+  color-scheme: light dark;
+  --c-paper: #eef1f8;
+  --c-card: #ffffff;
+  --c-ink: #1b2150;
+  --c-muted: #545b84;
+  --c-line: #d3d9ea;
+  --c-leaf: #1a7550;   /* spending money, done */
+  --c-iris: #4a55cc;   /* savings */
+  --c-sun: #ffd166;    /* reminders, practice */
+  --c-brick: #b02c45;  /* deductions, overdue */
+  --c-on: #ffffff;     /* text on leaf, iris, brick */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-paper: #12162f;
+    --c-card: #1c2247;
+    --c-ink: #edf0ff;
+    --c-muted: #aeb6de;
+    --c-line: #363e70;
+    --c-leaf: #62cf9d;
+    --c-iris: #a3adff;
+    --c-sun: #ffd166;
+    --c-brick: #ff93a3;
+    --c-on: #12162f;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-leaf: var(--c-leaf);
+  --color-iris: var(--c-iris);
+  --color-sun: var(--c-sun);
+  --color-brick: var(--c-brick);
+  --color-on: var(--c-on);
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    overscroll-behavior-y: contain;
+  }
+  h1, h2, h3 { @apply font-display font-bold; line-height: 1.15; text-wrap: balance; }
+  button, summary, select { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--c-iris); outline-offset: 2px; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(10 13 38 / 0.55); }
+}
+
+@layer components {
+  .field {
+    @apply block min-h-12 w-full rounded-lg border-2 border-line bg-card px-3 py-2 text-ink;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+/* A practice punch: money that would have been lost. */
+.would {
+  background: repeating-linear-gradient(135deg, var(--c-sun) 0 3px, var(--c-leaf) 3px 6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .punch { transition: transform 0.35s ease, background-color 0.35s ease; }
+  dialog[open] { animation: rise 0.2s ease-out; }
+  @keyframes rise { from { transform: translateY(2rem); opacity: 0; } }
+}

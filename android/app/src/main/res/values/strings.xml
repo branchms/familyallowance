@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Family Allowance</string>
+    <string name="title_activity_main">Family Allowance</string>
+    <string name="package_name">app.familyallowance</string>
+    <string name="custom_url_scheme">app.familyallowance</string>
+</resources>
