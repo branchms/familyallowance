@@ -1,18 +1,20 @@
 // Chores, settings, calendar, passwords and the activity log.
 import { dollars } from "@engine/rules.ts";
 import { localDate } from "@engine/time.ts";
-import { ChevronRight, LogOut, Plus } from "lucide-react";
+import { BookOpen, ChevronRight, LogOut, Plus } from "lucide-react";
 import { useState } from "react";
 import type { CalendarDay, Chore, LogEntry, Profile } from "../supabase/functions/_shared/server/types.ts";
 import type { Data } from "./backend.ts";
-import { DAYS, nameOf, range, wallTime, when } from "./lib.ts";
+import { KID } from "./family.ts";
+import { Guide } from "./Guide.tsx";
+import { DAYS, nameOf, range, schedule, when } from "./lib.ts";
 import { useStore } from "./store.tsx";
-import { ActButton, ActSheet, Button, Choices, Empty, Field, List, MoneyField, Section, Tag } from "./ui.tsx";
+import { ActButton, ActSheet, Button, Choices, Empty, Field, List, MoneyField, Section, Sheet, Tag } from "./ui.tsx";
 
 type Open =
   | { kind: "chore"; chore: Chore | null }
   | { kind: "money" } | { kind: "practice" } | { kind: "timing" } | { kind: "calendar" }
-  | { kind: "password"; person: Profile };
+  | { kind: "password"; person: Profile } | { kind: "guide" };
 
 export function More() {
   const { data, now, signOut } = useStore();
@@ -33,6 +35,7 @@ export function More() {
           ))}
         </List>
         <Button className="mt-3 w-full" onClick={() => setOpen({ kind: "chore", chore: null })}><Plus size={20} /> Add a chore</Button>
+        <Button className="mt-3 w-full" onClick={() => setOpen({ kind: "guide" })}><BookOpen size={20} /> See what {KID} is told</Button>
       </Section>
 
       <Section title="Days off">
@@ -76,6 +79,7 @@ export function More() {
 
       {open?.kind === "chore" && <ChoreSheet chore={open.chore} close={close} />}
       {open?.kind === "calendar" && <CalendarSheet close={close} />}
+      {open?.kind === "guide" && <Sheet title="How it works" onClose={close}><Guide /></Sheet>}
       {open?.kind === "password" && <PasswordSheet person={open.person} close={close} />}
       {(open?.kind === "money" || open?.kind === "practice" || open?.kind === "timing") && <SettingsSheet part={open.kind} close={close} />}
     </>
@@ -83,14 +87,6 @@ export function More() {
 }
 
 const KINDS: Record<CalendarDay["kind"], string> = { no_school: "No school", away: "Away" };
-
-function schedule(c: Chore) {
-  if (c.schedule_kind === "on_demand") return `As needed, due ${wallTime(c.due_time)}`;
-  if (c.schedule_kind === "once_a_week") return `Once a week, any day until ${DAYS[c.days_of_week[0]]} ${wallTime(c.due_time)}`;
-  if (c.type === "weekly") return `Weekly, by ${DAYS[c.days_of_week[0]]} ${wallTime(c.due_time)}`;
-  const days = c.days_of_week.length === 7 ? "Every day" : c.days_of_week.map((d) => DAYS[d]).join(", ");
-  return `${days}, ${wallTime(c.due_time)}${c.due_time_off_day ? ` (${wallTime(c.due_time_off_day)} weekends and no-school days)` : ""}`;
-}
 
 const Row = ({ title, detail, tag, onClick }: { title: string; detail: string; tag?: React.ReactNode; onClick: () => void }) => (
   <li>

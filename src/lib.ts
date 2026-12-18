@@ -2,7 +2,7 @@
 import { chargeableFrom, charged, deductionLimit, dollars, payout } from "@engine/rules.ts";
 import { addDays, clockTime, localDate, weekday } from "@engine/time.ts";
 import type { Data } from "./backend.ts";
-import type { Deduction, Instance, Period } from "../supabase/functions/_shared/server/types.ts";
+import type { Chore, Deduction, Instance, Period } from "../supabase/functions/_shared/server/types.ts";
 
 // ---------- Dates ----------
 
@@ -34,6 +34,15 @@ export function wallTime(t: string) {
   return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
 }
 export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "Every day, 8:00 pm" */
+export function schedule(c: Chore) {
+  if (c.schedule_kind === "on_demand") return `As needed, due ${wallTime(c.due_time)}`;
+  if (c.schedule_kind === "once_a_week") return `Once a week, any day until ${DAYS[c.days_of_week[0]]} ${wallTime(c.due_time)}`;
+  if (c.type === "weekly") return `Weekly, by ${DAYS[c.days_of_week[0]]} ${wallTime(c.due_time)}`;
+  const days = c.days_of_week.length === 7 ? "Every day" : c.days_of_week.map((d) => DAYS[d]).join(", ");
+  return `${days}, ${wallTime(c.due_time)}${c.due_time_off_day ? ` (${wallTime(c.due_time_off_day)} weekends and no-school days)` : ""}`;
+}
 
 // ---------- Money input ----------
 

@@ -1,22 +1,27 @@
 // The child's view.
 import { canSubmit, dollars } from "@engine/rules.ts";
-import { localDate } from "@engine/time.ts";
-import { Camera, History, ListChecks, PiggyBank, Plus, Wallet } from "lucide-react";
+import { localDate, periodFor } from "@engine/time.ts";
+import { BookOpen, Camera, History, ListChecks, PiggyBank, Plus, Wallet } from "lucide-react";
 import { useState } from "react";
 import type { Deduction, Instance } from "../supabase/functions/_shared/server/types.ts";
 import { backend } from "./backend.ts";
-import { asNeededLabel, currentPeriod, dayLong, duePeriods, summarize } from "./lib.ts";
+import { ComingSoon, FullPayday, Guide } from "./Guide.tsx";
+import { asNeededLabel, currentPeriod, dayLabel, dayLong, duePeriods, summarize } from "./lib.ts";
 import { Breakdown, CapMeter, ChoreRow, DeductionRow, Frame, NotStarted, PaydayHistory, paydayText, SavingsView } from "./shared.tsx";
 import { useStore } from "./store.tsx";
 import { ActButton, ActSheet, Button, Choices, Empty, Field, List, MoneyField, NoteSheet, Photo, PunchCard, Section, shrinkPhoto } from "./ui.tsx";
 
 export function ChildApp() {
+  const { data, now } = useStore();
+  const started = localDate(now) >= data.settings[0].start_date;
   return (
     <Frame tabs={[
       { id: "today", label: "Today", icon: <ListChecks />, view: <Today /> },
       { id: "pay", label: "Pay", icon: <Wallet />, view: <Pay /> },
       { id: "history", label: "History", icon: <History />, view: <HistoryView /> },
       { id: "savings", label: "Savings", icon: <PiggyBank />, view: <Savings /> },
+      // Until the first day, the guide is the Today screen.
+      ...(started ? [{ id: "guide", label: "Guide", icon: <BookOpen />, view: <><h1 className="mt-3 text-4xl">How it works</h1><Guide /></> }] : []),
     ]} />
   );
 }
@@ -50,6 +55,7 @@ function Today() {
     </ChoreRow>
   );
 
+  if (today < data.settings[0].start_date) return <ComingSoon today={today} />;
   return (
     <>
       <h1 className="mt-3 text-4xl">{dayLong(today)}</h1>
@@ -119,7 +125,15 @@ function Pay() {
   const { data, now } = useStore();
   const period = currentPeriod(data, now);
   const waiting = duePeriods(data, now);
-  if (!period) return <><h1 className="mt-3 mb-5 text-4xl">Pay</h1><NotStarted /></>;
+  if (!period) {
+    return (
+      <>
+        <h1 className="mt-3 text-4xl">First payday: {dayLabel(periodFor(data.settings[0].start_date).payday)}</h1>
+        <p className="mt-3 mb-5">This is what a full half-month pays.</p>
+        <FullPayday />
+      </>
+    );
+  }
   return (
     <div className="mt-3">
       {waiting.map((p) => (

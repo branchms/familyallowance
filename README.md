@@ -128,7 +128,7 @@ Only upload `dist`, never the whole project folder: `.env.local` holds your secr
 1. Open the site address in Chrome and sign in. Parents tap **Parent mode** at the bottom.
 2. Open Chrome's menu and choose **Add to Home screen**, then **Install**.
 
-Until the first pay period, the app only says when everything starts. Parents can already change chores and settings under **More**.
+Until the first pay period, the child sees a countdown, the chore list and an explanation of how everything works. Parents can already change chores and settings under **More**.
 
 ## Day to day
 
@@ -140,6 +140,7 @@ Until the first pay period, the app only says when everything starts. Parents ca
 | Change the grace, redo or make-up time | More > Timing |
 | Mark holidays, summer break or a trip | More > Days off |
 | Reset a forgotten password | More > Passwords |
+| See the chore list and rules the way the child does | More > See what they're told |
 | The child changes their own password | Bell > Change my password |
 
 Changes to a chore apply from the next time it comes up. Allowance, savings and cap changes start with the next pay period.
